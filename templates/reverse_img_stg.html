@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+    <title>Steganography</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+  
+    <!-- Favicons -->
+    <link href="/static/assets/img/symbol2.png" rel="icon">
+    <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  
+    <!-- Vendor CSS Files -->
+    <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  
+    <!-- Template Main CSS File -->
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+
+   <script defer src="https://pyscript.net/alpha/pyscript.js"></script>
+    
+  
+</head>
+<body>
+    <header id="header" class="fixed-top ">
+        <div class="container d-flex align-items-center justify-content-lg-between">
+    
+          <h1 class="logo me-auto me-lg-0"><a href="index.html">STG<span>.</span></a></h1>
+
+        <a href="/" class="get-started-btn scrollto">Home</a>
+
+    
+      </header>
+
+
+      <section id="hero" class="d-flex align-items-center justify-content-center">
+        <div class="container" data-aos="fade-up">
+    
+          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-xl-6 col-lg-8">
+              <h1>Image to Text </h1>
+              <h2>Extract Text From Cover Image</h2>
+            </div>
+          </div>
+    
+
+
+
+          <form action="{%url 'decryption'%}" method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+              <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                  <i class="ri-store-line"></i>
+                  <!-- <h3><a href="text-stg.html">Insert image</a></h3> -->
+                  <input type="file" name='image' id="cover_image" required>
+                  <h3><label for="cover_image" id="insertimg"><h3><a>Select image</a></h3></label></h3>
+                </div>
+              </div>
+
+                              
+              <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                  <i class="ri-bar-chart-box-line"></i>
+                  <h3><label for="key" id="key"><h3><a>Enter key </a></h3></label></h3>
+                  <textarea name="key" id="key" cols="10" rows="1" ></textarea>
+                </div>
+              </div>
+
+  
+              <div class="col-xl-2 col-md-4">
+                  <div class="icon-box">
+                    <i class="ri-calendar-todo-line"></i>
+                  <h3><label for="button" id="submit"><h3><a>Decrypt image</a></h3></label></h3>
+                    <button onclick="myFunction()" type="submit" id="button" style="display: none;"></button>
+                    <!-- <h3><a href="">Download image</a></h3> -->
+
+                  </div>
+                </div>
+                  
+            </div>
+
+          </form>
+
+          </div>
+    
+        </div>
+      </section>
+
+      
+      <!-- {% if text %}
+      
+      <script>
+        function myFunction() {
+          alert('{{message}}')
+        }
+      </script>
+     
+      {% endif%} -->
+      <div>
+        {% if message %}
+        <!-- <p>Message: {{message}}</p> -->
+        <script>
+          function myFunction() {
+            alert("{{message}}");
+          }
+          </script>
+        {% else %} {% endif %}
+      </div>
+ 
+      <div id="preloader"></div>
+    
+      <!-- Vendor JS Files -->
+      <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+      <script src="/static/assets/vendor/aos/aos.js"></script>
+      <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+      <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+      <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+      <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+      <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+    
+      <!-- Template Main JS File -->
+      <script src="/static/assets/js/main.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Modal Example</title>
+
+  <style>
+  
+.modal {
+   display: none;
+   position: fixed;
+   z-index: 1;
+   left: 0;
+   top: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(0, 0, 0, 0.6); 
+   transition: opacity 0.5s ease-in-out;
+ }
+ 
+ 
+ .modal-content {
+   background-color: white;
+   margin: 15% auto;
+   padding: 20px;
+   border-radius: 10px;
+   width: 80%;
+   max-width: 500px;
+   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+   position: relative;
+   animation-name: slide-down;
+   animation-duration: 0.5s;
+ }
+ 
+ 
+ @keyframes slide-down {
+   from {
+     transform: translateY(-50px);
+     opacity: 0;
+   }
+   to {
+     transform: translateY(0);
+     opacity: 1;
+   }
+ }
+ 
+ 
+ .close {
+   color: #aaa;
+   float: right;
+   font-size: 28px;
+   font-weight: bold;
+ }
+ 
+ .close:hover,
+ .close:focus {
+   color: #333;
+   text-decoration: none;
+   cursor: pointer;
+ }
+ 
+ 
+ input[type="email"], textarea {
+   width: 100%;
+   padding: 12px;
+   margin: 8px 0;
+   border: 1px solid #ccc;
+   border-radius: 5px;
+   box-sizing: border-box;
+   font-size: 16px;
+   transition: border-color 0.3s;
+ }
+ 
+ input[type="email"]:focus,
+ textarea:focus {
+   border-color: #4CAF50; 
+   outline: none;
+ }
+ 
+ 
+ button {
+   padding: 12px 20px;
+   background-color: #4CAF50;
+   color: white;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 16px;
+   transition: background-color 0.3s, transform 0.2s;
+ }
+ 
+ button:hover {
+   background-color: #45a049;
+   transform: scale(1.05);
+ }
+ 
+ button:active {
+   background-color: #3e8e41;
+   transform: scale(1);
+ }
+ 
+ 
+ button#nextBtn {
+   animation-name: slide-up;
+   animation-duration: 0.3s;
+ }
+ 
+ @keyframes slide-up {
+   from {
+     transform: translateY(20px);
+     opacity: 0;
+   }
+   to {
+     transform: translateY(0);
+     opacity: 1;
+   }
+ }
+ 
+  </style>
+
+
+
+</head>
+<body>
+
+
+<button id="openModalBtn">Open Popup</button>
+
+
+<div id="myModal" class="modal">
+
+ 
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Enter Your Details</h2>
+
+    <form id="popupForm">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required><br><br>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" required></textarea><br><br>
+
+      <button type="button" id="nextBtn">Next</button>
+    </form>
+  </div>
+
+</div>
+
+<script>
+   
+var modal = document.getElementById("myModal");
+
+
+var btn = document.getElementById("openModalBtn");
+
+
+var span = document.getElementsByClassName("close")[0];
+
+
+var nextBtn = document.getElementById("nextBtn");
+
+
+btn.onclick = function() {
+  modal.style.display = "block";
+  modal.style.opacity = "1";
+}
+
+
+span.onclick = function() {
+  modal.style.display = "none";
+  modal.style.opacity = "0"; 
+}
+
+
+nextBtn.onclick = function() {
+  var email = document.getElementById("email").value;
+  var message = document.getElementById("message").value;
+
+  if(email && message) {
+    alert("Next step:\nEmail: " + email + "\nMessage: " + message);
+    modal.style.display = "none";
+  } else {
+    alert("Please fill in both fields.");
+  }
+}
+
+
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+
+</script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+    <title>Steganography</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+  
+    <!-- Favicons -->
+    <link href="/static/assets/img/symbol2.png" rel="icon">
+    <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  
+    <!-- Vendor CSS Files -->
+    <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/static/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  
+    <!-- Template Main CSS File -->
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+
+   <script defer src="https://pyscript.net/alpha/pyscript.js"></script>
+    
+   <style>
+      /* The Modal (background) */
+      .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6); /* Black background with opacity */
+      transition: opacity 0.5s ease-in-out;
+      justify-content: center;
+      align-items: center;
+      }
+
+      /* Modal Content (Floating Window) */
+      .modal-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px; /* Round corners */
+      width: 90%;
+      max-width: 400px; /* Make it smaller for a floating effect */
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); /* Strong shadow for floating effect */
+      position: relative;
+      animation: float-up 0.5s ease-out;
+      }
+
+      /* Floating animation */
+      @keyframes float-up {
+      from {
+         transform: translateY(50px);
+         opacity: 0;
+      }
+      to {
+         transform: translateY(0);
+         opacity: 1;
+      }
+      }
+
+      /* Close Button */
+      .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      }
+
+      .close:hover,
+      .close:focus {
+      color: #333;
+      text-decoration: none;
+      cursor: pointer;
+      }
+
+      /* Input fields */
+      input[type="email"], textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px; /* Rounded input fields */
+      box-sizing: border-box;
+      font-size: 16px;
+      transition: border-color 0.3s;
+      }
+
+      input[type="email"]:focus,
+      textarea:focus {
+      border-color: #4CAF50; /* Green border on focus */
+      outline: none;
+      }
+
+      /* Button styles */
+      button {
+      padding: 12px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px; /* Rounded buttons */
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s, transform 0.2s;
+      }
+
+      button:hover {
+      background-color: #45a049;
+      transform: scale(1.05);
+      }
+
+      button:active {
+      background-color: #3e8e41;
+      transform: scale(1);
+      }
+
+      /* Modal button animation (slide-up) */
+      button#nextBtn {
+      animation: slide-up 0.3s;
+      }
+
+      @keyframes slide-up {
+      from {
+         transform: translateY(20px);
+         opacity: 0;
+      }
+      to {
+         transform: translateY(0);
+         opacity: 1;
+      }
+      }
+
+   </style>
+  
+</head>
+<body>
+    <header id="header" class="fixed-top ">
+        <div class="container d-flex align-items-center justify-content-lg-between">
+    
+          <h1 class="logo me-auto me-lg-0"><a href="index.html">STG<span>.</span></a></h1>
+
+        <a href="/" class="get-started-btn scrollto">Home</a>
+  
+      </header>
+
+      
+      <section id="hero" class="d-flex align-items-center justify-content-center">
+        <div class="container" data-aos="fade-up">
+    
+          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+            <div class="col-xl-6 col-lg-8">
+              <h1>Text to Image</h1>
+              <h2>Encode Text into Cover Image</h2>
+            </div>
+          </div>
+    
+
+          <form action="{%url 'encryption'%}" method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+              <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                  <i class="ri-store-line"></i>
+                  <!-- <h3><a href="text-stg.html">Insert image</a></h3> -->
+                  <h3><label for="cover_image" id="insertimg"><h3><a>Insert image</a></h3></label></h3>
+                  <input type="file" name='image' id="cover_image" required>     
+                </div>
+              </div>
+                
+              <!-- <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                  <i class="ri-bar-chart-box-line"></i>
+                  <h3><label for="message" id="insertext"><h3><a>Enter Text </a></h3></label></h3>
+                  <textarea name="message" id="message" cols="10" rows="1" ></textarea>
+                </div>
+              </div>
+
+              <div class="col-xl-2 col-md-4">
+                <div class="icon-box">
+                  <i class="ri-bar-chart-box-line"></i>
+                  <h3><label for="email" id="insertext"><h3><a>Email</a></h3></label></h3>
+                  <textarea for="email" name="email" id="email" cols="10" rows="1"></textarea>
+                </div>
+              </div> -->
+
+              <div class="col-xl-2 col-md-4">
+               <div class="icon-box">
+                 <i class="ri-bar-chart-box-line"></i>
+                 <h3><label for="message" id="insertext"><h3><a>Enter Text </a></h3></label></h3>
+                 <button id="openModalBtn">Open Popup</button>
+
+                  <!-- The Modal -->
+                  <div id="myModal" class="modal">
+
+                  <!-- Modal content -->
+                  <div class="modal-content">
+                     <span class="close">&times;</span>
+                     <h2>Enter Your Details</h2>
+
+                     <form id="popupForm">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required style="display: block;"><br><br>
+
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" required></textarea><br><br>
+
+                        <button type="button" id="nextBtn">Next</button>
+                     </form>
+                  </div>
+
+                  </div>
+
+               </div>
+             </div>
+  
+  
+              <div class="col-xl-2 col-md-4">
+                  <div class="icon-box">
+                    <i class="ri-calendar-todo-line"></i>
+                  <h3><label for="button" id="submit"><h3><a>Submit</a></h3></label></h3>
+                    <button onclick="myFunction()" type="submit" id="button" style="display: none;"></button>
+                    <!-- <h3><a href="">Download image</a></h3> -->
+
+                  </div>
+                </div>
+              
+              
+            </div>
+      
+          </form>
+
+        </div>
+
+      </section>
+
+    
+      <div id="preloader"></div>
+    
+      <!-- Vendor JS Files -->
+      <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+      <script src="/static/assets/vendor/aos/aos.js"></script>
+      <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+      <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+      <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+      <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+      <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+    
+      <!-- Template Main JS File -->
+      <script src="/static/assets/js/main.js"></script>
+
+      {% if message %}
+      <script>
+        function myFunction() {
+          alert("Text has been encrypted in the image");
+        }
+        </script>
+      {% endif%}
+
+      <script>
+         // Get the modal
+         var modal = document.getElementById("myModal");
+
+         // Get the button that opens the modal
+         var btn = document.getElementById("openModalBtn");
+
+         // Get the <span> element that closes the modal 
+         var span = document.getElementsByClassName("close")[0];
+
+         // Get the Next button
+         var nextBtn = document.getElementById("nextBtn");
+
+         // When the user clicks the button, open the modal 
+         btn.onclick = function() {
+         modal.style.display = "flex";  // Use flex to center the modal
+         modal.style.opacity = "1"; // Optional for smoother fade in
+         }
+
+         // When the user clicks on <span> (x), close the modal
+         span.onclick = function() {
+         modal.style.display = "none";
+         modal.style.opacity = "0"; // Optional for smoother fade out
+         }
+
+         // When the user clicks the Next button, show a message
+         nextBtn.onclick = function() {
+         var email = document.getElementById("email").value;
+         var message = document.getElementById("message").value;
+
+         if(email && message) {
+            alert("Next step: Email: " + email + "\nMessage: " + message);
+            modal.style.display = "none";
+         } else {
+            alert("Please fill in both fields.");
+         }
+         }
+
+         // When the user clicks anywhere outside of the modal, close it
+         window.onclick = function(event) {
+         if (event.target == modal) {
+            modal.style.display = "none";
+         }
+         }
+
+      </script>
+</body>
+</html>
