@@ -44,58 +44,75 @@
 
 
       <section id="hero" class="d-flex align-items-center justify-content-center">
-        <div class="container" data-aos="fade-up">
-    
-          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
-            <div class="col-xl-6 col-lg-8">
-              <h1>Image Encoding</h1>
-              <h2>Encode Secret Image into Cover Image</h2>
-            </div>
+  <div class="container" data-aos="fade-up">
+
+    <!-- Heading -->
+    <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+      <div class="col-xl-6 col-lg-8 text-center">
+        <h1 class="fw-bold mb-2">Image Encoding</h1>
+        <h2 class="text-light-50">Encode Secret Image into Cover Image</h2>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form action="{% url 'hide_img' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+
+        <!-- Cover Image -->
+        <div class="col-xl-3 col-md-4">
+          <div class="icon-box p-4 rounded d-flex flex-column"
+               style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+            
+            <i class="ri-image-line" style="font-size: 32px; color: #fff;"></i>
+
+            <label for="cover_image" class="mt-3 text-white fw-semibold">Select Cover Image</label>
+            <input type="file" name="cover_image" id="cover_image"
+                   class="form-control mt-2"
+                   style="background: rgba(255,255,255,0.2); color: #fff; border: none;"
+                   required />
           </div>
-    
-          <form action="{%url 'hide_img'%}"  method="post" enctype="multipart/form-data">
-
-            {% csrf_token %}
-
-            <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-store-line"></i>
-                  <!-- <h3><a href="text-stg.html">Insert image</a></h3> -->
-                  <h3><label for="cover_image" name="cover_image" id="insertext"><h3><a>Select cover image</a></h3></label></h3>
-                  <input type="file" name='cover_image' id="cover_image" required>
-                  
-                  <br><span id="fileName"></span>
-                </div>
-              </div>
-
-                
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-bar-chart-box-line"></i>
-                  <h3><label for="secret_image" name="cover_image" id="insertext"><h3><a>Select the image to hided</a></h3></label></h3>
-                  <input type="file" name='secret_image' id="secret_image" required>
-                  <span id="fileName"></span>
-                </div>
-              </div>
-    
-              <div class="col-xl-2 col-md-4">
-                  <div class="icon-box">
-                    <i class="ri-calendar-todo-line"></i>
-                  <h3><label for="button" id="submit"><h3><a>Encrypt</a></h3></label></h3>
-                    <input type="submit" id="button" style="display: none;" value="Hide Image"></input>
-                    <!-- <h3><a href="">Download image</a></h3> -->
-
-                  </div>
-                </div>
-              
-              
-            </div>
-      
-          </form>
-    
         </div>
-      </section>
+
+        <!-- Secret Image -->
+        <div class="col-xl-3 col-md-4">
+          <div class="icon-box p-4 rounded d-flex flex-column"
+               style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+            
+            <i class="ri-image-add-line" style="font-size: 32px; color: #fff;"></i>
+
+            <label for="secret_image" class="mt-3 text-white fw-semibold">Select Secret Image</label>
+            <input type="file" name="secret_image" id="secret_image"
+                   class="form-control mt-2"
+                   style="background: rgba(255,255,255,0.2); color: #fff; border: none;"
+                   required />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-xl-3 col-md-4">
+          <div class="icon-box p-4 rounded text-center d-flex flex-column"
+               style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+            
+            <i class="ri-lock-2-line" style="font-size: 32px; color: #fff;"></i>
+
+            <label class="mt-3 text-white fw-semibold">Encrypt</label>
+
+            <button type="submit"
+                    class="btn btn-danger mt-3 w-100 fw-semibold"
+                    style="letter-spacing: 0.5px;">
+              Hide Image
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</section>
+
 
     
       <div id="preloader"></div>

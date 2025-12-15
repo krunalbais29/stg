@@ -1,0 +1,7 @@
+Django>=4.2
+opencv-python>=4.8
+numpy>=1.23
+stegano>=0.11
+cryptography>=41.0
+pycryptodome>=3.18
+Pillow>=10.0

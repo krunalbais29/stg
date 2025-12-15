@@ -45,59 +45,66 @@
 
       <section id="hero" class="d-flex align-items-center justify-content-center">
         <div class="container" data-aos="fade-up">
-    
+
+          <!-- Heading -->
           <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
-            <div class="col-xl-6 col-lg-8">
-              <h1>Image to Text </h1>
-              <h2>Extract Text From Cover Image</h2>
+            <div class="col-xl-6 col-lg-8 text-center">
+              <h1 class="fw-bold mb-2">Image to Text</h1>
+              <h2 class="text-light-50">Extract Text From Cover Image</h2>
             </div>
           </div>
-    
 
-
-
-          <form action="{%url 'decryption'%}" method="post" enctype="multipart/form-data">
-
+          <!-- FORM -->
+          <form action="{% url 'decryption' %}" method="post" enctype="multipart/form-data">
             {% csrf_token %}
 
             <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-store-line"></i>
-                  <!-- <h3><a href="text-stg.html">Insert image</a></h3> -->
-                  <input type="file" name='image' id="cover_image" required>
-                  <h3><label for="cover_image" id="insertimg"><h3><a>Select image</a></h3></label></h3>
+
+              <!-- Upload Image -->
+              <div class="col-xl-3 col-md-4">
+                <div class="icon-box p-4 rounded d-flex flex-column" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+                  <i class="ri-image-add-line" style="font-size: 32px; color: #fff;"></i>
+
+                  <label for="cover_image" class="mt-3 text-white fw-semibold">Select Image</label>
+                  <input type="file" name="image" id="cover_image" required 
+                        class="form-control mt-2" style="background: rgba(255,255,255,0.2); color: #fff; border: none;">
                 </div>
               </div>
 
-                              
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-bar-chart-box-line"></i>
-                  <h3><label for="key" id="key"><h3><a>Enter key </a></h3></label></h3>
-                  <textarea name="key" id="key" cols="10" rows="1" ></textarea>
+              <!-- Enter Key -->
+              <div class="col-xl-3 col-md-4">
+                <div class="icon-box p-4 rounded d-flex flex-column" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+                  <i class="ri-key-line" style="font-size: 32px; color: #fff;"></i>
+
+                  <label for="key" class="mt-3 text-white fw-semibold">Enter Key</label>
+                  <textarea name="key" id="key" rows="1" class="form-control mt-2"
+                            style="background: rgba(255,255,255,0.2); color: #fff; border: none;"
+                            placeholder="Enter decryption key..." required></textarea>
                 </div>
               </div>
 
-  
-              <div class="col-xl-2 col-md-4">
-                  <div class="icon-box">
-                    <i class="ri-calendar-todo-line"></i>
-                  <h3><label for="button" id="submit"><h3><a>Decrypt image</a></h3></label></h3>
-                    <button onclick="myFunction()" type="submit" id="button" style="display: none;"></button>
-                    <!-- <h3><a href="">Download image</a></h3> -->
+              <!-- Submit Button -->
+              <div class="col-xl-3 col-md-4 ">
+                <div class="icon-box p-4 rounded text-center d-flex flex-column"
+                    style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+                  <i class="ri-lock-unlock-line" style="font-size: 32px; color: #fff;"></i>
 
-                  </div>
+                  <label class="mt-3 fw-semibold text-white">Decrypt Image</label>
+
+                  <button onclick="myFunction()" type="submit" id="button"
+                          class="btn btn-danger mt-3 w-100 fw-semibold"
+                          style="letter-spacing: 0.5px;">
+                    Decrypt
+                  </button>
                 </div>
-                  
+              </div>
+
             </div>
-
           </form>
 
-          </div>
-    
         </div>
       </section>
+
 
       
       <!-- {% if text %}

@@ -3,19 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  
+
     <title>Steganography</title>
-    <meta content="" name="description">
-    <meta content="" name="keywords">
-  
+
     <!-- Favicons -->
     <link href="/static/assets/img/symbol2.png" rel="icon">
-    <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-  
-    <!-- Vendor CSS Files -->
+
+    <!-- Vendor CSS -->
     <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -23,107 +20,142 @@
     <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
     <link href="/static/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
     <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-    <!-- Template Main CSS File -->
+
+    <!-- Template Main CSS -->
     <link href="/static/assets/css/style.css" rel="stylesheet">
 
-   <script defer src="https://pyscript.net/alpha/pyscript.js"></script>
-    
-  
+    <!-- Form Custom CSS -->
+    <style>
+        .contact-form {
+            background: #fff;
+            width: 80%;
+            margin: 60px auto;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0px 4px 18px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .contact-image {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-image img {
+            width: 120px;
+            transform: rotate(20deg);
+        }
+
+        .contact-form h3 {
+            text-align: center;
+            color: #222;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .btnContact {
+            width: 100%;
+            background: #0066ff;
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .btnContact:hover {
+            background: #004bcc;
+        }
+    </style>
+
 </head>
 <body>
-    <header id="header" class="fixed-top ">
-        <div class="container d-flex align-items-center justify-content-lg-between">
-    
-          <h1 class="logo me-auto me-lg-0"><a href="index.html">STG<span>.</span></a></h1>
 
+<header id="header" class="fixed-top">
+    <div class="container d-flex align-items-center justify-content-between">
+        <h1 class="logo"><a href="/">STG<span>.</span></a></h1>
         <a href="/" class="get-started-btn scrollto">Home</a>
-  
-      </header>
+    </div>
+</header>
 
-      
-      <section id="hero" class="d-flex align-items-center justify-content-center">
-        <div class="container" data-aos="fade-up">
-    
-          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
-            <div class="col-xl-6 col-lg-8">
-              <h1>Text to Image</h1>
-              <h2>Encode Text into Cover Image</h2>
-            </div>
-          </div>
-    
 
-          <form action="{%url 'encryption'%}" method="post" enctype="multipart/form-data">
+<!-- KEEPING YOUR HERO BACKGROUND -->
+<section id="hero" class="d-flex " style="padding-top: 0;" >
 
-            {% csrf_token %}
+    <div class="container" data-aos="fade-up" >
 
-            <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-store-line"></i>
-                  <!-- <h3><a href="text-stg.html">Insert image</a></h3> -->
-                  <h3><label for="cover_image" id="insertimg"><h3><a>Insert image</a></h3></label></h3>
-                  <input type="file" name='image' id="cover_image" required>     
+        <!-- NEW FORM INSIDE HERO -->
+        <div class="contact-form" data-aos="zoom-in" data-aos-delay="200" style="background: radial-gradient(black, transparent); color: #d7d7d7;">
+            <!-- <div class="contact-image">
+                <img src="https://image.ibb.co/kUagtU/rocket_contact.png" alt="rocket_contact">
+            </div> -->
+
+            <form action="{% url 'encryption' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <h3 style="color: #d7d7d7;">Encode Text Into Image</h3>
+
+                <div class="row ">
+
+                    <!-- Left -->
+                    <div class="col-md-6 d-flex flex-column gap-2">
+
+                        <div class="form-group d-flex flex-column">
+                            <label class="text-start pt-2" for="image"><strong>Insert Image *</strong></label>
+                            <input type="file" name="image" id="image" class="form-control" required />
+                        </div>
+
+                        <div class="form-group d-flex flex-column">
+                            <label class="text-start" for="email"><strong>Email *</strong></label>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="Enter Email" required />
+                        </div>
+
+                    </div>
+
+                    <!-- Right -->
+                    <div class="col-md-6">
+                        <div class="form-group d-flex flex-column">
+                            <label class="text-start pt-2"><strong>Enter Text *</strong></label>
+                            <textarea name="message" class="form-control" placeholder="Type your message..." rows="4" required></textarea>
+                        </div>
+                    </div>
+                    
+
                 </div>
-              </div>
-                
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-bar-chart-box-line"></i>
-                  <h3><label for="message" id="insertext"><h3><a>Enter Text </a></h3></label></h3>
-                  <textarea name="message" id="message" cols="10" rows="1" ></textarea>
-                </div>
-              </div>
 
-              <div class="col-xl-2 col-md-4">
-                <div class="icon-box">
-                  <i class="ri-bar-chart-box-line"></i>
-                  <h3><label for="email" id="insertext"><h3><a>Email</a></h3></label></h3>
-                  <textarea for="email" name="email" id="email" cols="10" rows="1"></textarea>
-                </div>
-              </div>
-  
-  
-              <div class="col-xl-2 col-md-4">
-                  <div class="icon-box">
-                    <i class="ri-calendar-todo-line"></i>
-                  <h3><label for="button" id="submit"><h3><a>Submit</a></h3></label></h3>
-                    <button onclick="myFunction()" type="submit" id="button" style="display: none;"></button>
-                    <!-- <h3><a href="">Download image</a></h3> -->
-
+                <div class="row">
+                  <div class="col-md-12 text-center">
+                      <div class="form-group mt-4">
+                            <input type="submit" class="btn btn-danger" value="Encrypt & Submit" />
+                        </div>
                   </div>
                 </div>
-              
-              
-            </div>
-      
-          </form>
 
+            </form>
         </div>
+    </div>
 
-      </section>
+</section>
 
-    
-      <div id="preloader"></div>
-    
-      <!-- Vendor JS Files -->
-      <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
-      <script src="/static/assets/vendor/aos/aos.js"></script>
-      <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-      <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
-      <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-      <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
-      <script src="/static/assets/vendor/php-email-form/validate.js"></script>
-    
-      <!-- Template Main JS File -->
-      <script src="/static/assets/js/main.js"></script>
 
-      {% if message %}
-      <script>
-        function myFunction() {
-          alert("Text has been encrypted in the image");
-        }
-        </script>
-      {% endif%}
+<!-- Vendor JS -->
+<script src="/static/assets/vendor/aos/aos.js"></script>
+<script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+<!-- Main JS -->
+<script src="/static/assets/js/main.js"></script>
+
+
+{% if message %}
+  <script>
+      alert("Text has been encrypted in the image");
+
+      // Clear all form fields
+      document.querySelector("form").reset();
+  </script>
+{% endif %}
 </body>
 </html>
